@@ -1,312 +1,990 @@
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Sofía Alanís | Desarrolladora backend</title>
-<meta name="description" content="Portafolio de Sofía Alanís, desarrolladora backend junior en C#, .NET, SQL y JavaScript. Proyectos, CV y contacto.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-<style>
-/* noche azul, cyan de neón y un poco de magenta para lo que importa */
-:root{--bg:#04070d;--panel:#0b1626cc;--cy:#00e5ff;--cy2:#7df3ff;--cyd:#00e5ff33;--mg:#ff2fd0;--ink:#d8f6ff;--mute:#7f9bb0;--line:#00e5ff2e}
-*{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;background:var(--bg)}
-body{margin:0;color:var(--ink);font:17px/1.65 "IBM Plex Sans",system-ui,sans-serif;overflow-x:clip;
- background:
-  radial-gradient(1200px 600px at 80% -10%,#00e5ff1f,transparent 60%),
-  radial-gradient(900px 500px at -10% 30%,#ff2fd012,transparent 60%),
-  var(--bg)}
-/* líneas de monitor viejo, muy suaves */
-body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;
- background:repeating-linear-gradient(0deg,#ffffff06 0 1px,transparent 1px 3px)}
-h1,h2,h3,.big{font-family:"Chakra Petch",sans-serif;font-weight:700;line-height:1.02;margin:0}
-.mono{font-family:"JetBrains Mono",ui-monospace,monospace}
-a{color:var(--cy)}
-a:focus-visible,button:focus-visible{outline:2px solid var(--mg);outline-offset:3px}
-.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
-.cut{clip-path:polygon(0 0,calc(100% - 18px) 0,100% 18px,100% 100%,18px 100%,0 calc(100% - 18px))}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sofía Alanís | Desarrolladora backend</title>
+  <meta name="description"
+    content="Portafolio de Sofía Alanís, desarrolladora backend junior en C#, .NET, SQL y JavaScript. Proyectos, CV y contacto.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500&family=JetBrains+Mono:wght@400;600&display=swap"
+    rel="stylesheet">
+  <style>
+    /* noche azul, cyan de neón y un poco de magenta para lo que importa */
+    :root {
+      --bg: #04070d;
+      --panel: #0b1626cc;
+      --cy: #00e5ff;
+      --cy2: #7df3ff;
+      --cyd: #00e5ff33;
+      --mg: #ff2fd0;
+      --ink: #d8f6ff;
+      --mute: #7f9bb0;
+      --line: #00e5ff2e
+    }
+
+    * {
+      box-sizing: border-box;
+      min-width: 0
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background: var(--bg)
+    }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      font: 17px/1.65 "IBM Plex Sans", system-ui, sans-serif;
+      overflow-x: clip;
+      background:
+        radial-gradient(1200px 600px at 80% -10%, #00e5ff1f, transparent 60%),
+        radial-gradient(900px 500px at -10% 30%, #ff2fd012, transparent 60%),
+        var(--bg)
+    }
+
+    /* líneas de monitor viejo, muy suaves */
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 50;
+      background: repeating-linear-gradient(0deg, #ffffff06 0 1px, transparent 1px 3px)
+    }
+
+    h1,
+    h2,
+    h3,
+    .big {
+      font-family: "Chakra Petch", sans-serif;
+      font-weight: 700;
+      line-height: 1.02;
+      margin: 0
+    }
+
+    .mono {
+      font-family: "JetBrains Mono", ui-monospace, monospace
+    }
+
+    a {
+      color: var(--cy)
+    }
+
+    a:focus-visible,
+    button:focus-visible {
+      outline: 2px solid var(--mg);
+      outline-offset: 3px
+    }
+
+    .wrap {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 20px
+    }
+
+    .cut {
+      clip-path: polygon(0 0, calc(100% - 18px) 0, 100% 18px, 100% 100%, 18px 100%, 0 calc(100% - 18px))
+    }
+
+    @media (prefers-reduced-motion:reduce) {
+      html {
+        scroll-behavior: auto
+      }
+
+      * {
+        animation: none !important;
+        transition: none !important
+      }
+    }
+  </style>
 </head>
+
 <body>
 
-<style>
-.top{position:relative;overflow:hidden;border-bottom:1px solid var(--line)}
-.top>.wrap{position:relative;z-index:1}
-.bar{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:18px 0}
-.tagline{font-size:13px;color:var(--mute);letter-spacing:.04em}
-.tagline b{color:var(--cy);font-weight:600}
-.bar nav{display:flex;gap:22px;flex-wrap:wrap}
-.bar nav a{color:var(--ink);text-decoration:none;font-size:15px;opacity:.8}
-.bar nav a:hover{opacity:1;color:var(--cy)}
-.lang{background:transparent;border:1px solid var(--cy);color:var(--cy);min-height:40px;padding:0 14px;font:600 14px "JetBrains Mono",monospace;cursor:pointer}
-.lang:hover{background:var(--cyd)}
-.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:44px;align-items:center;padding:40px 0 72px}
-.status{display:inline-flex;align-items:center;gap:10px;font-size:13px;color:var(--cy2);border:1px solid var(--line);padding:6px 12px;margin:0 0 22px;background:#00e5ff0d}
-.dot{width:8px;height:8px;border-radius:50%;background:var(--cy);box-shadow:0 0 10px var(--cy);animation:blink 2.4s infinite}
-@keyframes blink{50%{opacity:.25}}
-.name{font-size:clamp(52px,8vw,96px);letter-spacing:-.01em;color:#fff;
- text-shadow:0 0 18px #00e5ff66,2px 0 0 #00e5ffaa,-2px 0 0 #ff2fd088;animation:glitch 1.2s steps(2) 1}
-@keyframes glitch{0%{text-shadow:6px 0 0 #00e5ff,-6px 0 0 #ff2fd0;transform:translateX(-3px)}40%{text-shadow:-4px 0 0 #00e5ff,4px 0 0 #ff2fd0;transform:translateX(2px)}100%{text-shadow:0 0 18px #00e5ff66,2px 0 0 #00e5ffaa,-2px 0 0 #ff2fd088;transform:none}}
-.name span{display:block;color:var(--cy)}
-.role{font-family:"Chakra Petch",sans-serif;font-size:22px;font-weight:600;color:var(--ink);margin:16px 0 6px}
-.where{color:var(--mute);margin:0 0 20px;font-size:15px}
-.intro{max-width:50ch;margin:0 0 28px}
-.btns{display:flex;flex-wrap:wrap;gap:12px}
-.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;font:600 15px "JetBrains Mono",monospace;text-decoration:none;letter-spacing:.02em}
-.btn.pri{background:var(--cy);color:#00161b;box-shadow:0 0 24px #00e5ff55}
-.btn.pri:hover{box-shadow:0 0 36px #00e5ffaa}
-.btn.sec{border:1px solid var(--cy);color:var(--cy)}
-.btn.sec:hover{background:var(--cyd)}
-/* marco tipo HUD para la captura */
-.hud{position:relative;margin:0;padding:14px;background:var(--panel);border:1px solid var(--line);backdrop-filter:blur(4px)}
-.hud::before,.hud::after{content:"";position:absolute;width:26px;height:26px;border:2px solid var(--cy)}
-.hud::before{top:-2px;left:-2px;border-right:0;border-bottom:0}
-.hud::after{bottom:-2px;right:-2px;border-left:0;border-top:0}
-.hud .lbl{display:flex;justify-content:space-between;font-size:12px;color:var(--cy2);margin-bottom:10px}
-.hud .lbl i{font-style:normal;color:var(--mg)}
-.hud img{display:block;width:100%;height:auto;filter:saturate(.9) contrast(1.02)}
-.hud figcaption{font-size:13px;color:var(--mute);margin-top:10px}
-@media (max-width:880px){.hero{grid-template-columns:minmax(0,1fr)}.bar nav{display:none}}
-</style>
-<header class="top">
-  <div class="wrap">
-    <div class="bar">
-      <span class="tagline mono">sofia<b>@</b>monterrey<b>:~$</b></span>
-      <nav aria-label="Secciones">
-        <a href="#proyecto" data-en="Main project">Proyecto principal</a>
-        <a href="#otros" data-en="Other projects">Otros proyectos</a>
-        <a href="#stack">Stack</a>
-        <a href="#contacto" data-en="Contact">Contacto</a>
-      </nav>
-      <button class="lang" id="lang" type="button" aria-label="Change language to English">EN</button>
-    </div>
-    <div class="hero">
-      <div>
-        <p class="status mono"><span class="dot" aria-hidden="true"></span><span data-en="Open to junior backend roles">Disponible para backend junior</span></p>
-        <h1 class="name">Sofía<span>Alanís</span></h1>
-        <p class="role" data-en="Backend developer: C#, .NET, SQL and JavaScript">Desarrolladora backend: C#, .NET, SQL y JavaScript</p>
-        <p class="where" data-en="Monterrey, Mexico. Graduated in Multimedia and Digital Animation from FCFM, UANL; degree in process.">Monterrey, México. Egresada de Multimedia y Animación Digital de la FCFM, UANL; en proceso de titulación.</p>
-        <p class="intro" data-en="I build APIs that do real work. My latest one takes events from machines on a factory floor, calculates how efficient each press is per shift, and runs on Azure with tests that gate every deploy.">Hago APIs que resuelven algo concreto. La más reciente recibe eventos de las máquinas de una planta, calcula qué tan eficiente es cada prensa por turno y corre en Azure, con pruebas que se ejecutan antes de cada despliegue.</p>
-        <div class="btns">
-          <a class="btn pri cut" href="https://oee-monitor-sofia-dpeddcdrbed5d5f6.westus-01.azurewebsites.net" data-en="Live demo">Ver la demo</a>
-          <a class="btn sec" href="cv/CV_Sofia_Alanis_Ayala_ES.pdf" id="cvlink" data-en="Resume.pdf">CV.pdf</a>
-          <a class="btn sec" href="https://github.com/Sofialanisa001">GitHub</a>
-        </div>
+  <style>
+    .top {
+      position: relative;
+      overflow: hidden;
+      border-bottom: 1px solid var(--line)
+    }
+
+    .top>.wrap {
+      position: relative;
+      z-index: 1
+    }
+
+    .bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 18px 0
+    }
+
+    .tagline {
+      font-size: 13px;
+      color: var(--mute);
+      letter-spacing: .04em
+    }
+
+    .tagline b {
+      color: var(--cy);
+      font-weight: 600
+    }
+
+    .bar nav {
+      display: flex;
+      gap: 22px;
+      flex-wrap: wrap
+    }
+
+    .bar nav a {
+      color: var(--ink);
+      text-decoration: none;
+      font-size: 15px;
+      opacity: .8
+    }
+
+    .bar nav a:hover {
+      opacity: 1;
+      color: var(--cy)
+    }
+
+    .lang {
+      background: transparent;
+      border: 1px solid var(--cy);
+      color: var(--cy);
+      min-height: 40px;
+      padding: 0 14px;
+      font: 600 14px "JetBrains Mono", monospace;
+      cursor: pointer
+    }
+
+    .lang:hover {
+      background: var(--cyd)
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+      gap: 44px;
+      align-items: center;
+      padding: 40px 0 72px
+    }
+
+    .status {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+      color: var(--cy2);
+      border: 1px solid var(--line);
+      padding: 6px 12px;
+      margin: 0 0 22px;
+      background: #00e5ff0d
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--cy);
+      box-shadow: 0 0 10px var(--cy);
+      animation: blink 2.4s infinite
+    }
+
+    @keyframes blink {
+      50% {
+        opacity: .25
+      }
+    }
+
+    .name {
+      font-size: clamp(52px, 8vw, 96px);
+      letter-spacing: -.01em;
+      color: #fff;
+      text-shadow: 0 0 18px #00e5ff66, 2px 0 0 #00e5ffaa, -2px 0 0 #ff2fd088;
+      animation: glitch 1.2s steps(2) 1
+    }
+
+    @keyframes glitch {
+      0% {
+        text-shadow: 6px 0 0 #00e5ff, -6px 0 0 #ff2fd0;
+        transform: translateX(-3px)
+      }
+
+      40% {
+        text-shadow: -4px 0 0 #00e5ff, 4px 0 0 #ff2fd0;
+        transform: translateX(2px)
+      }
+
+      100% {
+        text-shadow: 0 0 18px #00e5ff66, 2px 0 0 #00e5ffaa, -2px 0 0 #ff2fd088;
+        transform: none
+      }
+    }
+
+    .name span {
+      display: block;
+      color: var(--cy)
+    }
+
+    .role {
+      font-family: "Chakra Petch", sans-serif;
+      font-size: 22px;
+      font-weight: 600;
+      color: var(--ink);
+      margin: 16px 0 6px
+    }
+
+    .where {
+      color: var(--mute);
+      margin: 0 0 20px;
+      font-size: 15px
+    }
+
+    .intro {
+      max-width: 50ch;
+      margin: 0 0 28px
+    }
+
+    .btns {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      min-height: 48px;
+      padding: 0 22px;
+      font: 600 15px "JetBrains Mono", monospace;
+      text-decoration: none;
+      letter-spacing: .02em
+    }
+
+    .btn.pri {
+      background: var(--cy);
+      color: #00161b;
+      box-shadow: 0 0 24px #00e5ff55
+    }
+
+    .btn.pri:hover {
+      box-shadow: 0 0 36px #00e5ffaa
+    }
+
+    .btn.sec {
+      border: 1px solid var(--cy);
+      color: var(--cy)
+    }
+
+    .btn.sec:hover {
+      background: var(--cyd)
+    }
+
+    /* marco tipo HUD para la captura */
+    .hud {
+      position: relative;
+      margin: 0;
+      padding: 14px;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      backdrop-filter: blur(4px)
+    }
+
+    .hud::before,
+    .hud::after {
+      content: "";
+      position: absolute;
+      width: 26px;
+      height: 26px;
+      border: 2px solid var(--cy)
+    }
+
+    .hud::before {
+      top: -2px;
+      left: -2px;
+      border-right: 0;
+      border-bottom: 0
+    }
+
+    .hud::after {
+      bottom: -2px;
+      right: -2px;
+      border-left: 0;
+      border-top: 0
+    }
+
+    .hud .lbl {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--cy2);
+      margin-bottom: 10px
+    }
+
+    .hud .lbl i {
+      font-style: normal;
+      color: var(--mg)
+    }
+
+    .hud img {
+      display: block;
+      width: 100%;
+      height: auto;
+      filter: saturate(.9) contrast(1.02)
+    }
+
+    .hud figcaption {
+      font-size: 13px;
+      color: var(--mute);
+      margin-top: 10px
+    }
+
+    @media (max-width:880px) {
+      .hero {
+        grid-template-columns: minmax(0, 1fr)
+      }
+
+      .bar nav {
+        display: none
+      }
+    }
+  </style>
+  <header class="top">
+    <div class="wrap">
+      <div class="bar">
+        <span class="tagline mono">sofia<b>@</b>monterrey<b>:~$</b></span>
+        <nav aria-label="Secciones">
+          <a href="#proyecto" data-en="Main project">Proyecto principal</a>
+          <a href="#otros" data-en="Other projects">Otros proyectos</a>
+          <a href="#stack">Stack</a>
+          <a href="#contacto" data-en="Contact">Contacto</a>
+        </nav>
+        <button class="lang" id="lang" type="button" aria-label="Change language to English">EN</button>
       </div>
-      <figure class="hud">
-        <div class="lbl mono"><span>oee-monitor / tablero</span><i data-en="● live">● en vivo</i></div>
-        <img src="img/tablero-escritorio.webp" width="1366" height="1055" alt="Tablero del OEE Monitor con cinco prensas, su OEE de los últimos minutos y la lista de paros del día" data-en-alt="OEE Monitor dashboard showing five presses, their recent OEE and the day's downtime list">
-        <figcaption data-en="Five presses in demo mode; the board refreshes every 15 seconds.">Cinco prensas en modo demo; el tablero se actualiza cada 15 segundos.</figcaption>
+      <div class="hero">
+        <div>
+          <p class="status mono"><span class="dot" aria-hidden="true"></span><span
+              data-en="Open to junior backend roles">Disponible para backend junior</span></p>
+          <h1 class="name">Sofía<span>Alanís</span></h1>
+          <p class="role" data-en="Backend developer: C#, .NET, SQL and JavaScript">Desarrolladora backend: C#, .NET,
+            SQL y JavaScript</p>
+          <p class="where"
+            data-en="Monterrey, Mexico. Graduated in Multimedia and Digital Animation from FCFM, UANL; degree in process.">
+            Monterrey, México. Egresada de Multimedia y Animación Digital de la FCFM, UANL; en proceso de titulación.
+          </p>
+          <p class="intro"
+            data-en="I build APIs that do real work. My latest one takes events from machines on a factory floor, calculates how efficient each press is per shift, and runs on Azure with tests that gate every deploy.">
+            Hago APIs que resuelven algo concreto. La más reciente recibe eventos de las máquinas de una planta, calcula
+            qué tan eficiente es cada prensa por turno y corre en Azure, con pruebas que se ejecutan antes de cada
+            despliegue.</p>
+          <div class="btns">
+            <a class="btn pri cut" href="https://oee-monitor-sofia-dpeddcdrbed5d5f6.westus-01.azurewebsites.net"
+              data-en="Live demo">Ver la demo</a>
+            <a class="btn sec" href="cv/CV_Sofia_Alanis_Ayala_ES.pdf" id="cvlink" data-en="Resume.pdf">CV.pdf</a>
+            <a class="btn sec" href="https://github.com/Sofialanisa001">GitHub</a>
+          </div>
+        </div>
+        <figure class="hud">
+          <div class="lbl mono"><span>oee-monitor / tablero</span><i data-en="● live">● en vivo</i></div>
+          <img src="img/tablero-escritorio.webp" width="1366" height="1055"
+            alt="Tablero del OEE Monitor con cinco prensas, su OEE de los últimos minutos y la lista de paros del día"
+            data-en-alt="OEE Monitor dashboard showing five presses, their recent OEE and the day's downtime list">
+          <figcaption data-en="Five presses in demo mode; the board refreshes every 15 seconds.">Cinco prensas en modo
+            demo; el tablero se actualiza cada 15 segundos.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </header>
+
+  <style>
+    section {
+      padding: 80px 0;
+      position: relative
+    }
+
+    .kicker {
+      font-size: 13px;
+      color: var(--mg);
+      margin: 0 0 10px;
+      letter-spacing: .06em
+    }
+
+    h2 {
+      font-size: clamp(36px, 5vw, 56px);
+      color: #fff;
+      margin-bottom: 12px
+    }
+
+    .lead {
+      color: var(--mute);
+      max-width: 62ch;
+      margin: 0 0 32px
+    }
+
+    .proj {
+      display: grid;
+      grid-template-columns: minmax(0, 1.45fr) minmax(0, .55fr);
+      gap: 48px;
+      align-items: start
+    }
+
+    .figs {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      margin: 0 0 30px
+    }
+
+    .fig {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      padding: 16px 18px 18px;
+      position: relative
+    }
+
+    .fig::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 40%;
+      height: 2px;
+      background: var(--cy);
+      box-shadow: 0 0 12px var(--cy)
+    }
+
+    .big {
+      font-size: 50px;
+      display: block;
+      color: var(--cy);
+      text-shadow: 0 0 16px #00e5ff55
+    }
+
+    .fig span {
+      color: var(--mute);
+      font-size: 15px
+    }
+
+    .pts {
+      margin: 0 0 26px;
+      padding: 0;
+      list-style: none
+    }
+
+    .pts li {
+      margin: 12px 0;
+      padding-left: 28px;
+      position: relative
+    }
+
+    .pts li::before {
+      content: ">";
+      position: absolute;
+      left: 0;
+      top: 0;
+      color: var(--cy);
+      font-family: "JetBrains Mono", monospace;
+      font-weight: 600
+    }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 0 0 26px;
+      padding: 0;
+      list-style: none
+    }
+
+    .chips li {
+      border: 1px solid var(--line);
+      color: var(--cy2);
+      padding: 4px 12px;
+      font: 400 13px "JetBrains Mono", monospace;
+      background: #00e5ff0a
+    }
+
+    .links {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+      font-weight: 500;
+      margin: 0
+    }
+
+    .links a {
+      text-underline-offset: 4px
+    }
+
+    .small {
+      font-size: 14px;
+      color: var(--mute);
+      margin: 12px 0 0
+    }
+
+    .phone {
+      margin: 0;
+      padding: 10px;
+      border: 1px solid var(--cy);
+      box-shadow: 0 0 30px #00e5ff33, inset 0 0 20px #00e5ff1a;
+      max-width: 290px;
+      justify-self: center;
+      background: #000
+    }
+
+    .phone img {
+      display: block;
+      width: 100%;
+      height: auto
+    }
+
+    @media (max-width:880px) {
+      .proj {
+        grid-template-columns: minmax(0, 1fr)
+      }
+
+      .figs {
+        grid-template-columns: minmax(0, 1fr)
+      }
+    }
+  </style>
+  <section id="proyecto">
+    <div class="wrap proj">
+      <div>
+        <p class="kicker mono" data-en="// main project">// proyecto principal</p>
+        <h2>OEE Monitor</h2>
+        <p class="lead"
+          data-en="A REST API that measures machine efficiency (OEE) for an injection molding plant, with a live dashboard. Built alone, from the domain model to the deploy.">
+          API REST que mide la eficiencia de las máquinas (OEE) de una planta de inyección, con un tablero en vivo. La
+          hice sola, desde el modelo del dominio hasta el despliegue.</p>
+        <div class="figs">
+          <div class="fig"><b class="big">71</b><span
+              data-en="automated tests, 19 of them against a real PostgreSQL">pruebas automáticas, 19 contra un
+              PostgreSQL real</span></div>
+          <div class="fig"><b class="big">.NET 10</b><span
+              data-en="ASP.NET Core and EF Core in Clean Architecture">ASP.NET Core y EF Core en Clean
+              Architecture</span></div>
+          <div class="fig"><b class="big">Azure</b><span data-en="deployed on every push to main after CI passes">se
+              despliega en cada push a main si pasa CI</span></div>
+        </div>
+        <ul class="pts">
+          <li
+            data-en="Receives machine events in batches and ignores duplicates, so a sensor can resend without double counting.">
+            Recibe eventos de máquinas por lotes y descarta los repetidos, así un sensor puede reenviar sin contar
+            doble.</li>
+          <li data-en="Calculates OEE per machine, day and shift, including shifts that cross midnight.">Calcula el OEE
+            por máquina, día y turno, incluidos los turnos que cruzan medianoche.</li>
+          <li
+            data-en="Background workers derive downtime and hourly aggregates; operators and supervisors classify stops with JWT roles.">
+            Procesos en segundo plano calculan los paros y los agregados por hora; operadores y supervisores clasifican
+            paros con roles en JWT.</li>
+          <li data-en="Optimistic concurrency keeps two supervisors from overwriting each other's changes.">La
+            concurrencia optimista evita que dos supervisores se pisen los cambios.</li>
+        </ul>
+        <ul class="chips" aria-label="Stack">
+          <li>C#</li>
+          <li>.NET 10</li>
+          <li>EF Core</li>
+          <li>PostgreSQL</li>
+          <li>xUnit</li>
+          <li>Testcontainers</li>
+          <li>Docker</li>
+          <li>GitHub Actions</li>
+          <li>Azure</li>
+          <li>JWT</li>
+        </ul>
+        <p class="links">
+          <a href="https://oee-monitor-sofia-dpeddcdrbed5d5f6.westus-01.azurewebsites.net" data-en="Live demo">Demo en
+            vivo</a>
+          <a href="https://github.com/Sofialanisa001/oee-monitor" data-en="Source code">Código</a>
+        </p>
+        <p class="small" data-en="The demo server sleeps when idle; the first visit can take about 30 seconds.">El
+          servidor de la demo se duerme si nadie lo usa; la primera visita puede tardar unos 30 segundos.</p>
+      </div>
+      <figure class="phone">
+        <img src="img/tablero-celular.webp" width="390" height="844" alt="El mismo tablero en un celular"
+          data-en-alt="The same dashboard on a phone">
       </figure>
     </div>
-  </div>
-</header>
+  </section>
 
-<style>
-section{padding:80px 0;position:relative}
-.kicker{font-size:13px;color:var(--mg);margin:0 0 10px;letter-spacing:.06em}
-h2{font-size:clamp(36px,5vw,56px);color:#fff;margin-bottom:12px}
-.lead{color:var(--mute);max-width:62ch;margin:0 0 32px}
-.proj{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,.55fr);gap:48px;align-items:start}
-.figs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:0 0 30px}
-.fig{background:var(--panel);border:1px solid var(--line);padding:16px 18px 18px;position:relative}
-.fig::before{content:"";position:absolute;left:0;top:0;width:40%;height:2px;background:var(--cy);box-shadow:0 0 12px var(--cy)}
-.big{font-size:50px;display:block;color:var(--cy);text-shadow:0 0 16px #00e5ff55}
-.fig span{color:var(--mute);font-size:15px}
-.pts{margin:0 0 26px;padding:0;list-style:none}
-.pts li{margin:12px 0;padding-left:28px;position:relative}
-.pts li::before{content:">";position:absolute;left:0;top:0;color:var(--cy);font-family:"JetBrains Mono",monospace;font-weight:600}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 26px;padding:0;list-style:none}
-.chips li{border:1px solid var(--line);color:var(--cy2);padding:4px 12px;font:400 13px "JetBrains Mono",monospace;background:#00e5ff0a}
-.links{display:flex;gap:20px;flex-wrap:wrap;font-weight:500;margin:0}
-.links a{text-underline-offset:4px}
-.small{font-size:14px;color:var(--mute);margin:12px 0 0}
-.phone{margin:0;padding:10px;border:1px solid var(--cy);box-shadow:0 0 30px #00e5ff33,inset 0 0 20px #00e5ff1a;max-width:290px;justify-self:center;background:#000}
-.phone img{display:block;width:100%;height:auto}
-@media (max-width:880px){.proj{grid-template-columns:minmax(0,1fr)}.figs{grid-template-columns:minmax(0,1fr)}}
-</style>
-<section id="proyecto">
-  <div class="wrap proj">
-    <div>
-      <p class="kicker mono" data-en="// main project">// proyecto principal</p>
-      <h2>OEE Monitor</h2>
-      <p class="lead" data-en="A REST API that measures machine efficiency (OEE) for an injection molding plant, with a live dashboard. Built alone, from the domain model to the deploy.">API REST que mide la eficiencia de las máquinas (OEE) de una planta de inyección, con un tablero en vivo. La hice sola, desde el modelo del dominio hasta el despliegue.</p>
-      <div class="figs">
-        <div class="fig"><b class="big">71</b><span data-en="automated tests, 19 of them against a real PostgreSQL">pruebas automáticas, 19 contra un PostgreSQL real</span></div>
-        <div class="fig"><b class="big">.NET 10</b><span data-en="ASP.NET Core and EF Core in Clean Architecture">ASP.NET Core y EF Core en Clean Architecture</span></div>
-        <div class="fig"><b class="big">Azure</b><span data-en="deployed on every push to main after CI passes">se despliega en cada push a main si pasa CI</span></div>
+  <style>
+    #otros {
+      background: linear-gradient(180deg, transparent, #00e5ff08 30%, transparent)
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px
+    }
+
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      padding: 24px 22px 22px;
+      position: relative;
+      transition: transform .2s, border-color .2s
+    }
+
+    .card:hover {
+      transform: translateY(-3px);
+      border-color: var(--cy)
+    }
+
+    .card .yr {
+      position: absolute;
+      top: 18px;
+      right: 24px;
+      font-size: 12px;
+      color: var(--mg)
+    }
+
+    .card h3 {
+      font-size: 30px;
+      color: #fff
+    }
+
+    .card .what {
+      color: var(--cy2);
+      font-size: 15px;
+      margin: 4px 0 12px
+    }
+
+    .card p {
+      margin: 0 0 14px
+    }
+
+    .card .st {
+      font: 400 13px "JetBrains Mono", monospace;
+      color: var(--mute);
+      margin: 0 0 12px
+    }
+
+    .card .lk {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin: 0;
+      font-weight: 500;
+      font-size: 15px
+    }
+
+    .more {
+      margin-top: 34px;
+      border-top: 1px solid var(--line);
+      padding-top: 22px
+    }
+
+    .more h3 {
+      font-size: 22px;
+      color: #fff;
+      margin-bottom: 12px
+    }
+
+    .more ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 12px
+    }
+
+    .more li {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 6px 18px;
+      align-items: baseline
+    }
+
+    .more li span {
+      color: var(--mute)
+    }
+
+    .more li b {
+      color: var(--ink);
+      font-weight: 500
+    }
+
+    .more .lk {
+      display: flex;
+      gap: 14px;
+      font-size: 15px
+    }
+
+    @media (max-width:600px) {
+      .more li {
+        grid-template-columns: minmax(0, 1fr)
+      }
+    }
+
+    @media (max-width:880px) {
+      .cards {
+        grid-template-columns: minmax(0, 1fr)
+      }
+    }
+  </style>
+  <section id="otros">
+    <div class="wrap">
+      <p class="kicker mono" data-en="// other projects">// otros proyectos</p>
+      <h2 data-en="Built before">Lo que hice antes</h2>
+      <p class="lead"
+        data-en="I took part in 3 LMAD Expos, where the program shows the best projects of each semester, chosen by course. These are the three.">
+        Participé en 3 Expo LMAD, la muestra donde la carrera presenta los mejores proyectos de cada semestre, según la
+        materia. Estos son los tres.</p>
+      <div class="cards">
+        <article class="card cut">
+          <span class="yr mono">2026</span>
+          <h3>BookIt</h3>
+          <p class="what" data-en="Appointments and inventory platform, team of 4">Plataforma de citas e inventarios.
+            Equipo de 4</p>
+          <p
+            data-en="37 REST endpoints built from scratch with role-based JWT auth; appointments, inventory, reports and staff on 6 MongoDB collections.">
+            37 endpoints REST desde cero con autenticación JWT por roles; citas, inventario, reportes y personal sobre 6
+            colecciones de MongoDB.</p>
+          <p class="st">MongoDB / Express / React / Node.js</p>
+          <p class="lk"><a href="https://book-it-sable.vercel.app/" data-en="Live app">App en vivo</a><a
+              href="https://github.com/Jesi0523/book-it" data-en="Team repo">Repo del equipo</a></p>
+        </article>
+        <article class="card cut">
+          <span class="yr mono">2025</span>
+          <h3>Connectra</h3>
+          <p class="what" data-en="Native Android social network">Red social nativa para Android. Equipo de 2</p>
+          <p
+            data-en="Works offline: local SQLite syncs with a central MySQL and resolves conflicts when the phone reconnects. PHP backend for profiles, interactions and drafts.">
+            Funciona sin internet: SQLite local se sincroniza con MySQL y resuelve conflictos cuando el celular se
+            reconecta. Backend en PHP para perfiles, interacciones y borradores.</p>
+          <p class="st">Kotlin / PHP / MySQL / SQLite</p>
+          <p class="lk"><a href="https://github.com/Sofialanisa001/Connectra" data-en="Android app code">Código de la
+              app</a></p>
+        </article>
+        <article class="card cut">
+          <span class="yr mono">2024</span>
+          <h3>ForceX</h3>
+          <p class="what" data-en="Payroll system">Sistema de nóminas. Equipo de 2</p>
+          <p
+            data-en="Payroll calculation with rules for vacations, bonuses and withholdings, over a 14-table SQL Server database with tuned report queries.">
+            Cálculo de nómina con reglas para vacaciones, bonos y retenciones, sobre una base de 14 tablas en SQL Server
+            con consultas de reportes optimizadas.</p>
+          <p class="st">C# / WinForms / SQL Server</p>
+        </article>
       </div>
-      <ul class="pts">
-        <li data-en="Receives machine events in batches and ignores duplicates, so a sensor can resend without double counting.">Recibe eventos de máquinas por lotes y descarta los repetidos, así un sensor puede reenviar sin contar doble.</li>
-        <li data-en="Calculates OEE per machine, day and shift, including shifts that cross midnight.">Calcula el OEE por máquina, día y turno, incluidos los turnos que cruzan medianoche.</li>
-        <li data-en="Background workers derive downtime and hourly aggregates; operators and supervisors classify stops with JWT roles.">Procesos en segundo plano calculan los paros y los agregados por hora; operadores y supervisores clasifican paros con roles en JWT.</li>
-        <li data-en="Optimistic concurrency keeps two supervisors from overwriting each other's changes.">La concurrencia optimista evita que dos supervisores se pisen los cambios.</li>
-      </ul>
-      <ul class="chips" aria-label="Stack">
-        <li>C#</li><li>.NET 10</li><li>EF Core</li><li>PostgreSQL</li><li>xUnit</li><li>Testcontainers</li><li>Docker</li><li>GitHub Actions</li><li>Azure</li><li>JWT</li>
-      </ul>
-      <p class="links">
-        <a href="https://oee-monitor-sofia-dpeddcdrbed5d5f6.westus-01.azurewebsites.net" data-en="Live demo">Demo en vivo</a>
-        <a href="https://github.com/Sofialanisa001/oee-monitor" data-en="Source code">Código</a>
-      </p>
-      <p class="small" data-en="The demo server sleeps when idle; the first visit can take about 30 seconds.">El servidor de la demo se duerme si nadie lo usa; la primera visita puede tardar unos 30 segundos.</p>
+      <div class="more">
+        <h3 data-en="More school projects">Más proyectos escolares</h3>
+        <ul>
+          <li>
+            <div><b>Mundial AR 2026</b> <span
+                data-en="web app with augmented reality and trivia about the World Cup, team project">app web con
+                realidad aumentada y trivias del Mundial. Equipo de 2</span></div>
+            <p class="lk"><a href="https://mundial-ar-2026.vercel.app/">Demo</a><a
+                href="https://github.com/Jesi0523/mundial-ar-2026" data-en="Code">Código</a></p>
+          </li>
+          <li>
+            <div><b data-en="UI/UX redesign">Rediseño UI/UX</b> <span
+                data-en="redesign of a restaurant website applying UI and UX patterns, HTML, CSS and JavaScript">rediseño
+                del sitio de un restaurante aplicando patrones de UI y UX, con HTML, CSS y JavaScript. En equipo de
+                2.</span></div>
+            <p class="lk"><a href="https://pia-ui-ux.vercel.app/">Demo</a><a
+                href="https://github.com/Jesi0523/PIA-UI-UX" data-en="Code">Código</a></p>
+          </li>
+        </ul>
+      </div>
     </div>
-    <figure class="phone">
-      <img src="img/tablero-celular.webp" width="390" height="844" alt="El mismo tablero en un celular" data-en-alt="The same dashboard on a phone">
-    </figure>
-  </div>
-</section>
+  </section>
 
-<style>
-#otros{background:linear-gradient(180deg,transparent,#00e5ff08 30%,transparent)}
-.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
-.card{background:var(--panel);border:1px solid var(--line);padding:24px 22px 22px;position:relative;transition:transform .2s,border-color .2s}
-.card:hover{transform:translateY(-3px);border-color:var(--cy)}
-.card .yr{position:absolute;top:18px;right:24px;font-size:12px;color:var(--mg)}
-.card h3{font-size:30px;color:#fff}
-.card .what{color:var(--cy2);font-size:15px;margin:4px 0 12px}
-.card p{margin:0 0 14px}
-.card .st{font:400 13px "JetBrains Mono",monospace;color:var(--mute);margin:0 0 12px}
-.card .lk{display:flex;gap:16px;flex-wrap:wrap;margin:0;font-weight:500;font-size:15px}
-.more{margin-top:34px;border-top:1px solid var(--line);padding-top:22px}
-.more h3{font-size:22px;color:#fff;margin-bottom:12px}
-.more ul{list-style:none;margin:0;padding:0;display:grid;gap:12px}
-.more li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 18px;align-items:baseline}
-.more li span{color:var(--mute)}
-.more li b{color:var(--ink);font-weight:500}
-.more .lk{display:flex;gap:14px;font-size:15px}
-@media (max-width:600px){.more li{grid-template-columns:minmax(0,1fr)}}
-@media (max-width:880px){.cards{grid-template-columns:minmax(0,1fr)}}
-</style>
-<section id="otros">
-  <div class="wrap">
-    <p class="kicker mono" data-en="// other projects">// otros proyectos</p>
-    <h2 data-en="Built before">Lo que hice antes</h2>
-    <p class="lead" data-en="I took part in 3 LMAD Expos, where the program shows the best projects of each semester, chosen by course. These are the three.">Participé en 3 Expo LMAD, la muestra donde la carrera presenta los mejores proyectos de cada semestre, según la materia. Estos son los tres.</p>
-    <div class="cards">
-      <article class="card cut">
-        <span class="yr mono">2026</span>
-        <h3>BookIt</h3>
-        <p class="what" data-en="Appointments and inventory platform, team of 4">Plataforma de citas e inventarios, en equipo de 4</p>
-        <p data-en="37 REST endpoints built from scratch with role-based JWT auth; appointments, inventory, reports and staff on 6 MongoDB collections.">37 endpoints REST desde cero con autenticación JWT por roles; citas, inventario, reportes y personal sobre 6 colecciones de MongoDB.</p>
-        <p class="st">MongoDB / Express / React / Node.js</p>
-        <p class="lk"><a href="https://book-it-sable.vercel.app/" data-en="Live app">App en vivo</a><a href="https://github.com/Jesi0523/book-it" data-en="Team repo">Repo del equipo</a></p>
-      </article>
-      <article class="card cut">
-        <span class="yr mono">2025</span>
-        <h3>Connectra</h3>
-        <p class="what" data-en="Native Android social network">Red social nativa para Android</p>
-        <p data-en="Works offline: local SQLite syncs with a central MySQL and resolves conflicts when the phone reconnects. PHP backend for profiles, interactions and drafts.">Funciona sin internet: SQLite local se sincroniza con MySQL y resuelve conflictos cuando el celular se reconecta. Backend en PHP para perfiles, interacciones y borradores.</p>
-        <p class="st">Kotlin / PHP / MySQL / SQLite</p>
-        <p class="lk"><a href="https://github.com/Sofialanisa001/Connectra" data-en="Android app code">Código de la app</a></p>
-      </article>
-      <article class="card cut">
-        <span class="yr mono">2024</span>
-        <h3>ForceX</h3>
-        <p class="what" data-en="Payroll system">Sistema de nóminas</p>
-        <p data-en="Payroll calculation with rules for vacations, bonuses and withholdings, over a 14-table SQL Server database with tuned report queries.">Cálculo de nómina con reglas para vacaciones, bonos y retenciones, sobre una base de 14 tablas en SQL Server con consultas de reportes optimizadas.</p>
-        <p class="st">C# / WinForms / SQL Server</p>
-      </article>
+  <style>
+    .two {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr);
+      gap: 48px
+    }
+
+    .rows {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      border-top: 1px solid var(--line)
+    }
+
+    .rows li {
+      display: grid;
+      grid-template-columns: 150px minmax(0, 1fr);
+      gap: 16px;
+      padding: 14px 0;
+      border-bottom: 1px solid var(--line)
+    }
+
+    .rows b {
+      font: 600 13px "JetBrains Mono", monospace;
+      color: var(--cy);
+      padding-top: 3px
+    }
+
+    .edu {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      padding: 26px
+    }
+
+    .edu h3 {
+      font-size: 24px;
+      color: #fff;
+      margin-bottom: 6px
+    }
+
+    .edu p {
+      margin: 0 0 6px;
+      color: var(--mute)
+    }
+
+    .edu .gpa {
+      font-family: "Chakra Petch", sans-serif;
+      font-weight: 700;
+      font-size: 64px;
+      line-height: 1;
+      color: var(--cy);
+      text-shadow: 0 0 20px #00e5ff66;
+      margin: 18px 0 4px
+    }
+
+    .edu .gpa+p {
+      color: var(--ink)
+    }
+
+    @media (max-width:880px) {
+      .two {
+        grid-template-columns: minmax(0, 1fr)
+      }
+
+      .rows li {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 2px
+      }
+    }
+  </style>
+  <section id="stack">
+    <div class="wrap two">
+      <div>
+        <p class="kicker mono">// stack</p>
+        <h2 data-en="What I work with">Con qué trabajo</h2>
+        <ul class="rows">
+          <li><b data-en="languages">lenguajes</b><span>C#, SQL, JavaScript, Kotlin, PHP, Python</span></li>
+          <li><b>backend</b><span>ASP.NET Core, Entity Framework Core, REST, JWT, Node.js, Express</span></li>
+          <li><b data-en="databases">bases de datos</b><span>PostgreSQL, SQL Server, MySQL, MongoDB, SQLite</span></li>
+          <li><b data-en="tools">herramientas</b><span>Git, GitHub Actions, Docker, Azure, xUnit, Testcontainers,
+              Postman</span></li>
+          <li><b data-en="english">inglés</b><span><span data-en="C1 reading and listening">C1 en lectura y comprensión
+                auditiva</span> (<a href="https://cert.efset.org/es/8Dggdx">EF SET</a>)<span
+                data-en="; conversational, intermediate">. Conversación intermedio</span></span></li>
+        </ul>
+      </div>
+      <div class="edu cut">
+        <p class="kicker mono" data-en="// education">// educación</p>
+        <h3>Universidad Autónoma de Nuevo León</h3>
+        <p
+          data-en="Multimedia and Digital Animation, School of Physics and Mathematics (FCFM), 2022 to 2026. Degree in process.">
+          Licenciatura en Multimedia y Animación Digital, FCFM, 2022 a 2026. En proceso de titulación.</p>
+        <p class="gpa">9.7</p>
+        <p data-en="GPA, 1st in my class">de promedio, 1er lugar de generación</p>
+      </div>
     </div>
-    <div class="more">
-      <h3 data-en="More school projects">Más proyectos escolares</h3>
-      <ul>
-        <li><div><b>Mundial AR 2026</b> <span data-en="web app with augmented reality and trivia about the World Cup, team project">app web con realidad aumentada y trivias del Mundial, en equipo</span></div><p class="lk"><a href="https://mundial-ar-2026.vercel.app/">Demo</a><a href="https://github.com/Jesi0523/mundial-ar-2026" data-en="Code">Código</a></p></li>
-        <li><div><b data-en="UI/UX redesign">Rediseño UI/UX</b> <span data-en="redesign of a restaurant website applying UI and UX patterns, HTML, CSS and JavaScript">rediseño del sitio de un restaurante aplicando patrones de UI y UX, con HTML, CSS y JavaScript</span></div><p class="lk"><a href="https://pia-ui-ux.vercel.app/">Demo</a><a href="https://github.com/Jesi0523/PIA-UI-UX" data-en="Code">Código</a></p></li>
-      </ul>
+  </section>
+
+  <style>
+    .contact {
+      border-top: 1px solid var(--line);
+      background: radial-gradient(800px 300px at 50% 120%, #00e5ff22, transparent 70%)
+    }
+
+    .term {
+      background: #02050a;
+      border: 1px solid var(--line);
+      padding: 22px 24px;
+      max-width: 640px;
+      font: 400 16px/1.9 "JetBrains Mono", monospace;
+      overflow-wrap: anywhere
+    }
+
+    .term .p {
+      color: var(--mg)
+    }
+
+    .term a {
+      color: var(--cy2)
+    }
+
+    .cur {
+      display: inline-block;
+      width: 10px;
+      height: 1.1em;
+      background: var(--cy);
+      vertical-align: -3px;
+      animation: blink 1.1s steps(1) infinite
+    }
+
+    .contact small {
+      color: var(--mute);
+      display: block;
+      margin-top: 44px;
+      font-size: 13px
+    }
+  </style>
+  <section id="contacto" class="contact">
+    <div class="wrap">
+      <p class="kicker mono" data-en="// contact">// contacto</p>
+      <h2 data-en="Let's talk">Hablemos</h2>
+      <p class="lead" data-en="Looking for a junior backend role or internship, in Monterrey or remote.">Busco un puesto
+        de backend junior o prácticas, en Monterrey o remoto.</p>
+      <div class="term">
+        <div><span class="p">&gt;</span> email&nbsp;&nbsp;&nbsp; <a
+            href="mailto:sofia.alanis.dev@gmail.com">sofia.alanis.dev@gmail.com</a></div>
+        <div><span class="p">&gt;</span> linkedin <a href="https://linkedin.com/in/sofiaalanis001">in/sofiaalanis001</a>
+        </div>
+        <div><span class="p">&gt;</span> github&nbsp;&nbsp; <a
+            href="https://github.com/Sofialanisa001">Sofialanisa001</a></div>
+        <div><span class="p">&gt;</span> <span class="cur" aria-hidden="true"></span></div>
+      </div>
+      <small>Sofía Alanís Ayala, 2026</small>
     </div>
-  </div>
-</section>
+  </section>
 
-<style>
-.two{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:48px}
-.rows{margin:0;padding:0;list-style:none;border-top:1px solid var(--line)}
-.rows li{display:grid;grid-template-columns:150px minmax(0,1fr);gap:16px;padding:14px 0;border-bottom:1px solid var(--line)}
-.rows b{font:600 13px "JetBrains Mono",monospace;color:var(--cy);padding-top:3px}
-.edu{background:var(--panel);border:1px solid var(--line);padding:26px}
-.edu h3{font-size:24px;color:#fff;margin-bottom:6px}
-.edu p{margin:0 0 6px;color:var(--mute)}
-.edu .gpa{font-family:"Chakra Petch",sans-serif;font-weight:700;font-size:64px;line-height:1;color:var(--cy);text-shadow:0 0 20px #00e5ff66;margin:18px 0 4px}
-.edu .gpa+p{color:var(--ink)}
-@media (max-width:880px){.two{grid-template-columns:minmax(0,1fr)}.rows li{grid-template-columns:minmax(0,1fr);gap:2px}}
-</style>
-<section id="stack">
-  <div class="wrap two">
-    <div>
-      <p class="kicker mono">// stack</p>
-      <h2 data-en="What I work with">Con qué trabajo</h2>
-      <ul class="rows">
-        <li><b data-en="languages">lenguajes</b><span>C#, SQL, JavaScript, Kotlin, PHP, Python</span></li>
-        <li><b>backend</b><span>ASP.NET Core, Entity Framework Core, REST, JWT, Node.js, Express</span></li>
-        <li><b data-en="databases">bases de datos</b><span>PostgreSQL, SQL Server, MySQL, MongoDB, SQLite</span></li>
-        <li><b data-en="tools">herramientas</b><span>Git, GitHub Actions, Docker, Azure, xUnit, Testcontainers</span></li>
-        <li><b data-en="english">inglés</b><span data-en="C1 reading and listening (EF SET); conversational, intermediate">C1 en lectura y comprensión auditiva (EF SET); conversación intermedia</span></li>
-      </ul>
-    </div>
-    <div class="edu cut">
-      <p class="kicker mono" data-en="// education">// educación</p>
-      <h3>Universidad Autónoma de Nuevo León</h3>
-      <p data-en="Multimedia and Digital Animation, School of Physics and Mathematics (FCFM), 2022 to 2026. Degree in process.">Licenciatura en Multimedia y Animación Digital, FCFM, 2022 a 2026. En proceso de titulación.</p>
-      <p class="gpa">9.7</p>
-      <p data-en="GPA, 1st in my class">de promedio, 1er lugar de generación</p>
-    </div>
-  </div>
-</section>
+  <script>
+    // cambia el idioma; guarda el texto en español la primera vez para poder regresar
+    {
+      const btn = document.getElementById("lang");
+      const cv = document.getElementById("cvlink");
+      const items = [...document.querySelectorAll("[data-en]")];
+      const imgs = [...document.querySelectorAll("[data-en-alt]")];
+      items.forEach(el => el.dataset.es = el.textContent);
+      imgs.forEach(el => el.dataset.esAlt = el.alt);
 
-<style>
-.contact{border-top:1px solid var(--line);background:radial-gradient(800px 300px at 50% 120%,#00e5ff22,transparent 70%)}
-.term{background:#02050a;border:1px solid var(--line);padding:22px 24px;max-width:640px;font:400 16px/1.9 "JetBrains Mono",monospace;overflow-wrap:anywhere}
-.term .p{color:var(--mg)}
-.term a{color:var(--cy2)}
-.cur{display:inline-block;width:10px;height:1.1em;background:var(--cy);vertical-align:-3px;animation:blink 1.1s steps(1) infinite}
-.contact small{color:var(--mute);display:block;margin-top:44px;font-size:13px}
-</style>
-<section id="contacto" class="contact">
-  <div class="wrap">
-    <p class="kicker mono" data-en="// contact">// contacto</p>
-    <h2 data-en="Let's talk">Hablemos</h2>
-    <p class="lead" data-en="Looking for a junior backend role or internship, in Monterrey or remote.">Busco un puesto de backend junior o prácticas, en Monterrey o remoto.</p>
-    <div class="term">
-      <div><span class="p">&gt;</span> email&nbsp;&nbsp;&nbsp; <a href="mailto:sofia.alanis.dev@gmail.com">sofia.alanis.dev@gmail.com</a></div>
-      <div><span class="p">&gt;</span> linkedin <a href="https://linkedin.com/in/sofiaalanis001">in/sofiaalanis001</a></div>
-      <div><span class="p">&gt;</span> github&nbsp;&nbsp; <a href="https://github.com/Sofialanisa001">Sofialanisa001</a></div>
-      <div><span class="p">&gt;</span> <span class="cur" aria-hidden="true"></span></div>
-    </div>
-    <small>Sofía Alanís Ayala, 2026</small>
-  </div>
-</section>
+      function set(lang) {
+        const en = lang === "en";
+        items.forEach(el => el.textContent = en ? el.dataset.en : el.dataset.es);
+        imgs.forEach(el => el.alt = en ? el.dataset.enAlt : el.dataset.esAlt);
+        document.documentElement.lang = lang;
+        document.title = en ? "Sofía Alanís | Backend developer" : "Sofía Alanís | Desarrolladora backend";
+        cv.href = en ? "cv/CV_Sofia_Alanis_Ayala_EN.pdf" : "cv/CV_Sofia_Alanis_Ayala_ES.pdf";
+        btn.textContent = en ? "ES" : "EN";
+        btn.setAttribute("aria-label", en ? "Cambiar a español" : "Change language to English");
+        try {localStorage.setItem("lang", lang);} catch (e) { }
+      }
 
-<script>
-// cambia el idioma; guarda el texto en español la primera vez para poder regresar
-{
-  const btn = document.getElementById("lang");
-  const cv = document.getElementById("cvlink");
-  const items = [...document.querySelectorAll("[data-en]")];
-  const imgs = [...document.querySelectorAll("[data-en-alt]")];
-  items.forEach(el => el.dataset.es = el.textContent);
-  imgs.forEach(el => el.dataset.esAlt = el.alt);
-
-  function set(lang) {
-    const en = lang === "en";
-    items.forEach(el => el.textContent = en ? el.dataset.en : el.dataset.es);
-    imgs.forEach(el => el.alt = en ? el.dataset.enAlt : el.dataset.esAlt);
-    document.documentElement.lang = lang;
-    document.title = en ? "Sofía Alanís | Backend developer" : "Sofía Alanís | Desarrolladora backend";
-    cv.href = en ? "cv/CV_Sofia_Alanis_Ayala_EN.pdf" : "cv/CV_Sofia_Alanis_Ayala_ES.pdf";
-    btn.textContent = en ? "ES" : "EN";
-    btn.setAttribute("aria-label", en ? "Cambiar a español" : "Change language to English");
-    try { localStorage.setItem("lang", lang); } catch (e) {}
-  }
-
-  let saved = null;
-  try { saved = localStorage.getItem("lang"); } catch (e) {}
-  const first = saved || ((navigator.language || "es").toLowerCase().startsWith("es") ? "es" : "en");
-  if (first === "en") set("en");
-  btn.addEventListener("click", () => set(document.documentElement.lang === "en" ? "es" : "en"));
-}
-</script>
+      let saved = null;
+      try {saved = localStorage.getItem("lang");} catch (e) { }
+      const first = saved || ((navigator.language || "es").toLowerCase().startsWith("es") ? "es" : "en");
+      if (first === "en") set("en");
+      btn.addEventListener("click", () => set(document.documentElement.lang === "en" ? "es" : "en"));
+    }
+  </script>
 </body>
+
 </html>
